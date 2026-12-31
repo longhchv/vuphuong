@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<style>[hidden]{display:none!important}</style>
+<title>Quản trị sân golf</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b1709;--sub:#6b5a4c;--line:#e0d5c8;--sea:#d6f4f8;--red:#c93f18;--gold:#f1ab50;--tint:#fffbf2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 'Be Vietnam Pro',system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.15;margin:0;font-variant-numeric:lining-nums}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button,.up{min-height:52px;padding:0 20px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.del{color:#a8230c}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--sea);padding:calc(env(safe-area-inset-top,0px) + 16px) max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:26px}header p{font-size:16px;color:var(--sub)}header div:last-child{display:flex;gap:8px;flex-wrap:wrap}
+#demo{background:#fff0c9;padding:12px 20px;font-size:16px}
+#gate{max-width:560px;margin:12vh auto;padding:0 20px;display:grid;gap:18px;text-align:center}#gate h2{font-size:32px}
+#app{display:grid;grid-template-columns:310px 1fr;align-items:start}
+#side{border-right:1px solid var(--line);padding:16px;position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:12px;background:var(--tint)}
+#ls{overflow:auto;flex:1;display:grid;gap:8px;align-content:start;padding:2px}
+.it{justify-content:flex-start;text-align:left;gap:12px;padding:9px 12px;min-height:64px;font-weight:400}.it b{font:600 21px 'Playfair Display',Georgia,serif;color:var(--red);flex:none;width:44px;font-variant-numeric:lining-nums}.it span{line-height:1.3;font-size:16px}.it small{display:block;color:var(--sub);font-size:14px}
+.it[aria-current=true]{border-color:var(--red);background:#ffede6}
+#main{padding:24px max(24px,env(safe-area-inset-right,0px)) 120px 24px;max-width:900px}
+form{display:grid;gap:20px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+label,.lb{font-weight:600;font-size:17px;display:block}label small,.lb small,.hint{font-weight:400;color:var(--sub);font-size:15px}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:54px;border:1.5px solid #cdbda9;border-radius:12px;padding:12px 14px;background:#fff;margin-top:6px;font-weight:400;font-size:18px}
+textarea{min-height:170px;resize:vertical;line-height:1.55}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.ph figure{margin:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ph div{display:grid;grid-template-columns:1fr 1fr}.ph button{border:0;border-radius:0;padding:0 6px;font-size:15px;min-height:46px}
+.ph .cv{grid-column:1/3;background:#e6f6ee;color:#14694c;font-size:15px;min-height:46px;display:grid;place-items:center;font-weight:600}
+.up{background:var(--sea);border-color:#9fdbe4;position:relative;margin-top:10px}.up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.up:focus-within{outline:3px solid var(--gold)}
+.sw{display:flex;gap:12px;align-items:center}.sw input{width:28px;height:28px;accent-color:var(--red)}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:2}
+.msg{font-size:16px;font-weight:500}.msg.e{color:#a8230c}.msg.o{color:#14694c}
+.mo{border:1.5px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:16px;background:var(--tint)}
+.mr{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+section{margin-top:40px;display:grid;gap:14px}
+#loc{display:grid;gap:8px}#loc button{justify-content:flex-start;text-align:left;font-weight:400;font-size:16px;padding:10px 14px}
+#back{display:none}
+@media(max-width:700px){#app{grid-template-columns:1fr}#side{position:static;height:auto;border:0}#ls{overflow:visible}#app.ed #side,#app:not(.ed) #main{display:none}#back{display:inline-flex}#main{padding:16px 16px 110px}}
+</style>
+</head><body>
+<header><div><h1>Quản trị sân golf</h1><p id="who"></p></div><div><button id="bed" hidden>Người được sửa</button><a id="web" href="../" style="align-self:center;color:inherit">Xem trang web</a><button id="out" hidden>Đăng xuất</button></div></header>
+<p id="demo" hidden>Đây là bản dùng thử. Cứ thêm, sửa, xoá thoải mái, tải lại trang là về như cũ.</p>
+<div id="gate"><p id="gm">Đang mở…</p></div>
+<div id="app" hidden><aside id="side"><button class="pri" id="add">Thêm sân mới</button><label for="q">Tìm sân<input id="q" type="search" placeholder="Số hoặc tên sân"></label><div id="ls"></div></aside><main id="main"></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const DEMO=false,SEED=null;
+const SBU='https://zrfipnqkjrhzrscaaeth.supabase.co',SBK='sb_publishable_Av1bNAWdHq5SZQSl-JtkQA_PgK6fI-m';
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const TYN={heritage:'Di sản, di tích',trip:'Chuyến đi',event:'Sự kiện',moment:'Khoảnh khắc'};
+const SCN={h:'Đồi cỏ',l:'Có hồ nước',s:'Ven biển',m:'Có núi',a:'Núi tuyết',v:'Núi lửa',y:'Vườn nho'};
+const ERR={num_taken:'Số sân này đã có rồi. Chọn số khác, hoặc mở sân đó ra sửa.',name_required:'Chưa có tên sân.',title_required:'Chưa có tên cho mục này.',course_not_found:'Lưu sân trước rồi mới thêm được.',forbidden:'Tài khoản này chưa có quyền sửa.',not_found:'Mục này đã bị xoá ở máy khác. Tải lại trang giúp em.'};
+const say=e=>{const m=String(e?.message||e);return ERR[Object.keys(ERR).find(k=>m.includes(k))]||(/fetch|network|load failed/i.test(m)?'Mất mạng, chưa lưu được. Chữ vẫn còn trên màn hình, có mạng thì bấm lưu lại.':'Chưa lưu được. Thử lại, vẫn lỗi thì chụp màn hình gửi Long.')};
+let sb,items=[],cur=null,isAdmin=false,dirty=false;
+const uid=()=>'x'+Math.random().toString(36).slice(2,11);
+const api=DEMO?{
+ all:async()=>[...SEED.courses.map(c=>({...c,kind:'course'})),...SEED.moments.map(c=>({...c,kind:'moment'}))].map(o=>({...o,id:uid(),published:true})),
+ save:async o=>{if(o.kind==='course'&&items.some(x=>x.kind==='course'&&x.num===o.num&&x.id!==o.id))throw Error('num_taken');return o.id||uid()},
+ del:async()=>{},put:async b=>URL.createObjectURL(b)
+}:{
+ rpc:async(f,a)=>{const{data,error}=await sb.rpc(f,a);if(error)throw error;return data},
+ all:()=>api.rpc('vuphuong_all'),
+ save:o=>api.rpc('vuphuong_save',{p_id:o.id||null,p_kind:o.kind,p_num:o.num,p_data:o.data,p_published:o.published}),
+ del:id=>api.rpc('vuphuong_delete',{p_id:id}),
+ put:async(b,n)=>{const p=`${n}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}.jpg`;const{error}=await sb.storage.from('vuphuong').upload(p,b,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;return p}
+};
+const U=p=>/^blob:/.test(p)?p:SBU+'/storage/v1/object/public/vuphuong/'+p;
+// thu ảnh về tối đa 2000 px trước khi gửi
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const k=Math.min(1,2000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(Error('image')),'image/jpeg',.86)};i.onerror=()=>{URL.revokeObjectURL(u);no(Error('image'))};i.src=u});
+const courses=()=>items.filter(o=>o.kind==='course').sort((a,b)=>b.num-a.num),moms=n=>items.filter(o=>o.kind==='moment'&&o.num===n).sort((a,b)=>(a.data.date||'').localeCompare(b.data.date||''));
+function list(){const q=F($('q').value.trim());const L=courses().filter(o=>!q||String(o.num).startsWith(q)||F([o.data.name,o.data.place,o.data.country].join(' ')).includes(q));
+ $('ls').innerHTML=L.map(o=>`<button class="it" data-id="${E(o.id)}" aria-current="${o.id===cur?.id}"><b>${o.num}</b><span>${E(o.data.name)}<small>${E([o.data.country,o.published?'':'đang ẩn'].filter(Boolean).join(', '))}</small></span></button>`).join('')||'<p class="hint">Không thấy sân nào. Bấm “Thêm sân mới” ở trên.</p>'}
+const val=(d,k)=>E(d[k]);
+// khối ảnh dùng chung cho sân và cho từng mục quanh sân
+function photos(box,arr,num){const st=document.createElement('p');st.className='msg';st.setAttribute('aria-live','polite');
+ const draw=()=>{box.innerHTML=`<div class="lb">Ảnh <small>Chọn một lúc nhiều ảnh được. Ảnh đầu tiên là ảnh bìa.</small></div><div class="ph">${arr.map((p,i)=>`<figure><img src="${E(U(p.path))}" alt="Ảnh ${i+1}"><div>${i?`<button type="button" data-c="${i}">Làm bìa</button>`:'<span class="cv">Ảnh bìa</span>'}<button type="button" class="del" data-x="${i}" ${i?'':'style="grid-column:1/3"'}>Bỏ ảnh</button></div></figure>`).join('')}</div><span class="up">Chọn ảnh từ máy<input type="file" accept="image/*" multiple aria-label="Chọn ảnh từ máy"></span>`;box.append(st);
+  box.querySelector('input').onchange=async e=>{const fs=[...e.target.files];let ok=0,bad=0;box.dataset.busy=1;for(const f of fs){st.className='msg';st.textContent=`Đang tải ảnh ${ok+bad+1} / ${fs.length}…`;try{arr.push({path:await api.put(await shrink(f),num())});ok++;dirty=true}catch{bad++}}delete box.dataset.busy;draw();st.className='msg '+(bad?'e':'o');st.textContent=bad?`Tải được ${ok} ảnh, ${bad} ảnh lỗi. Chọn lại những ảnh lỗi giúp em.`:`Đã tải ${ok} ảnh. Nhớ bấm lưu.`}};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)arr.unshift(arr.splice(+b.dataset.c,1)[0]);else if(b.dataset.x)arr.splice(+b.dataset.x,1);dirty=true;draw()};draw()}
+const setMsg=(el,t,c)=>{el.textContent=t;el.className='msg '+(c||'')};
+const clean=d=>Object.fromEntries(Object.entries(d).filter(([,v])=>v!==''&&v!=null&&!(Array.isArray(v)&&!v.length)));
+// xoá: bấm lần hai mới xoá
+const twice=(b,fn)=>{const t=b.textContent;let on=0,h;b.onclick=()=>{if(on){clearTimeout(h);fn()}else{on=1;b.textContent='Bấm lần nữa để xoá';h=setTimeout(()=>{on=0;b.textContent=t},4000)}}};
+function edit(o){cur=o;dirty=false;$('app').classList.add('ed');const d=o.data,C=courses(),trips=[...new Set(C.map(c=>c.data.trip).filter(Boolean))],cs=[...new Set(C.map(c=>c.data.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
+ $('main').innerHTML=`<button id="back" type="button" style="margin-bottom:16px">Danh sách sân</button><form id="f" novalidate>
+<h2 style="font-size:32px">${o.id?`Sân số ${o.num}`:'Thêm sân mới'}</h2>
+<div class="two" style="grid-template-columns:130px 1fr"><label for="num">Số sân<input id="num" inputmode="numeric" value="${o.num}"></label><label for="name">Tên sân<input id="name" value="${val(d,'name')}" autocomplete="off"></label></div>
+<div class="two"><label for="country">Quốc gia<input id="country" list="dc" value="${val(d,'country')}" autocomplete="off"><datalist id="dc">${cs.map(c=>`<option value="${E(c)}">`).join('')}</datalist></label><label for="place">Nơi chơi<input id="place" value="${val(d,'place')}" placeholder="Thành phố, tỉnh" autocomplete="off"></label><label for="date">Ngày chơi<input id="date" type="date" value="${val(d,'date')}"></label></div>
+<label for="story">Câu chuyện <small>Bấm hình micro trên bàn phím rồi kể, máy tự ra chữ.</small><textarea id="story">${val(d,'story')}</textarea></label>
+<div id="cph"></div>
+<div><div class="lb">Vị trí trên bản đồ <small id="lt"></small></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button type="button" id="fl">Tìm theo tên sân</button><button type="button" id="gl">Tôi đang ở sân này</button></div><div id="loc" aria-live="polite"></div></div>
+<label for="trip">Thuộc chuyến đi <small>Các sân cùng chuyến sẽ nằm chung một nhóm.</small><input id="trip" list="dt" value="${val(d,'trip')}" placeholder="Ví dụ: Nhật Bản, tháng 3/2027" autocomplete="off"><datalist id="dt">${trips.map(c=>`<option value="${E(c)}">`).join('')}</datalist></label>
+<details><summary style="font-weight:600;padding:12px 0;cursor:pointer">Thông tin thêm, có thì điền</summary><div class="two" style="margin-top:10px"><label for="specs">Thông số<input id="specs" value="${val(d,'specs')}" placeholder="18 hố, par 72, 6.500 m"></label><label for="designer">Nhà thiết kế<input id="designer" value="${val(d,'designer')}"></label><label for="opened">Năm mở cửa<input id="opened" inputmode="numeric" value="${val(d,'opened')}"></label><label for="country_no">Nước mới thứ mấy<input id="country_no" inputmode="numeric" value="${val(d,'country_no')}" placeholder="Chỉ điền khi là nước mới"></label><label for="scene">Tranh khi chưa có ảnh<select id="scene">${Object.entries(SCN).map(([k,v])=>`<option value="${k}" ${k===(d.scene||'h')?'selected':''}>${v}</option>`).join('')}</select></label></div></details>
+<label class="sw" for="pub"><input type="checkbox" id="pub" ${o.published?'checked':''}>Hiện trên trang web</label>
+<div class="bar"><button class="pri" id="sv">Lưu sân này</button>${o.id?'<button type="button" class="del" id="dx">Xoá sân</button>':''}<span class="msg" id="ms" aria-live="polite"></span></div></form>
+<section id="ar">${o.id?`<h2>Quanh sân này</h2><p class="hint">Khoảnh khắc, sự kiện, di sản, chuyến đi gắn với sân số ${o.num}.</p><div id="ml" style="display:grid;gap:14px"></div><button type="button" id="ma">Thêm khoảnh khắc, di sản, chuyến đi</button>`:'<p class="hint">Lưu sân xong là thêm được khoảnh khắc, di sản, chuyến đi quanh sân.</p>'}</section>`;
+ const ph=structuredClone(d.photos||[]);let pos=typeof d.lat==='number'?[d.lat,d.lng]:null;const num=()=>parseInt($('num').value)||0;
+ const lt=()=>$('lt').textContent=pos?'Đã ghim trên bản đồ.':'Chưa ghim.';lt();photos($('cph'),ph,()=>num()||'moi');
+ const pin=(a,b,t)=>{pos=[+a.toFixed(4),+b.toFixed(4)];dirty=true;lt();$('loc').innerHTML=`<p class="msg o">${E(t)}</p>`};
+ $('gl').onclick=()=>{$('loc').innerHTML='<p>Đang lấy vị trí…</p>';const no=()=>$('loc').innerHTML='<p class="msg e">Không lấy được vị trí. Cho phép định vị, hoặc dùng “Tìm theo tên sân”.</p>';navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>pin(p.coords.latitude,p.coords.longitude,'Đã ghim chỗ đang đứng. Nhớ bấm lưu.'),no,{timeout:15000}):no()};
+ $('fl').onclick=async()=>{const n=$('name').value.trim(),pl=[$('place').value.trim(),$('country').value.trim()].filter(Boolean).join(', ');if(!n&&!pl){$('loc').innerHTML='<p class="msg e">Điền tên sân hoặc nơi chơi trước đã.</p>';return}$('loc').innerHTML='<p>Đang tìm…</p>';
+  try{let R=[];for(const q of[[n,pl].filter(Boolean).join(', '),n,pl]){if(!q)continue;const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&accept-language=vi&q='+encodeURIComponent(q));if(!r.ok)throw 0;R=await r.json();if(R.length)break}
+   $('loc').innerHTML=R.length?'<p class="hint">Bấm vào nơi đúng:</p>':'<p class="msg e">Không tìm thấy. Thử ghi rõ thành phố, quốc gia.</p>';for(const x of R){const b=document.createElement('button');b.type='button';b.textContent=x.display_name;b.onclick=()=>pin(+x.lat,+x.lon,'Đã ghim. Nhớ bấm lưu.');$('loc').append(b)}
+   if(R.length)$('loc').insertAdjacentHTML('beforeend','<p class="hint">Dữ liệu vị trí © OpenStreetMap</p>')}catch{$('loc').innerHTML=`<p class="msg e">${DEMO?'Bản dùng thử chưa tìm vị trí được, web thật mới có.':'Chưa tìm được, kiểm tra mạng rồi thử lại.'}</p>`}};
+ $('f').oninput=()=>{dirty=true;setMsg($('ms'),'')};
+ $('f').onsubmit=async e=>{e.preventDefault();const m=$('ms'),n=num(),nm=$('name').value.trim();if(n<1||n>9999){setMsg(m,'Số sân chưa đúng.','e');$('num').focus();return}if(!nm){setMsg(m,'Chưa có tên sân.','e');$('name').focus();return}if($('cph').dataset.busy){setMsg(m,'Ảnh đang tải, chờ chút.','e');return}
+  const g=k=>$(k).value.trim(),cn=parseInt(g('country_no'));const data=clean({...d,name:nm,country:g('country'),place:g('place'),date:g('date'),story:g('story'),trip:g('trip'),specs:g('specs'),designer:g('designer'),opened:g('opened'),country_no:cn>0?cn:null,scene:$('scene').value,photos:ph,lat:pos?.[0],lng:pos?.[1]});
+  const x={...o,num:n,data,published:$('pub').checked};$('sv').disabled=true;setMsg(m,'Đang lưu…');
+  try{const id=await api.save(x);const isNew=!o.id;if(!isNew&&o.num!==n)items.filter(i=>i.kind==='moment'&&i.num===o.num).forEach(i=>i.num=n);x.id=id;items=items.filter(i=>i.id!==id).concat(x);dirty=false;const y=scrollY;edit(x);list();scrollTo(0,isNew?0:y);setMsg($('ms'),isNew?`Đã lưu sân số ${n}.`:'Đã lưu.','o')}catch(er){$('sv').disabled=false;setMsg(m,say(er),'e')}};
+ if(o.id){twice($('dx'),async()=>{try{await api.del(o.id);items=items.filter(i=>i.id!==o.id);list();home(`Đã xoá sân số ${o.num}. Xoá nhầm thì nhắn Long lấy lại được.`)}catch(er){setMsg($('ms'),say(er),'e')}});mlist(o);$('ma').onclick=()=>mform(o,{kind:'moment',num:o.num,published:true,data:{type:'heritage'}},$('ml'))}
+ $('back').onclick=()=>leave(()=>{$('app').classList.remove('ed');cur=null;list()})}
+function mlist(o){const L=moms(o.num);$('ml').innerHTML=L.map(m=>`<div class="mo" data-id="${E(m.id)}"><div class="mr"><div><small class="hint">${TYN[m.data.type]||TYN.moment}${m.data.photos?.length?`, ${m.data.photos.length} ảnh`:''}</small><h3>${E(m.data.title)}</h3></div><button type="button">Sửa</button></div></div>`).join('');
+ $('ml').querySelectorAll('.mo').forEach(b=>b.querySelector('button').onclick=()=>mform(o,L.find(m=>m.id===b.dataset.id),b))}
+function mform(o,m,at){if(document.querySelector('.mf')){document.querySelector('.mf').scrollIntoView({block:'center'});return}const d=m.data,w=document.createElement('div');w.className='mo mf';const ph=structuredClone(d.photos||[]);
+ w.innerHTML=`<div class="two"><label for="mty">Loại<select id="mty">${Object.entries(TYN).map(([k,v])=>`<option value="${k}" ${k===d.type?'selected':''}>${v}</option>`).join('')}</select></label><label for="mda">Ngày<input id="mda" type="date" value="${val(d,'date')}"></label></div><label for="mti">Tên<input id="mti" value="${val(d,'title')}" placeholder="Ví dụ: Đền Borobudur"></label><label for="mpl">Ở đâu<input id="mpl" value="${val(d,'place')}"></label><label for="mst">Câu chuyện <small>Bấm micro trên bàn phím rồi kể.</small><textarea id="mst">${val(d,'story')}</textarea></label><div id="mph"></div><label for="mvi">Link video YouTube <small>Có thì dán vào.</small><input id="mvi" type="url" value="${val(d,'video')}"></label><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="pri" id="msv">Lưu mục này</button><button type="button" id="mcx">Thôi</button>${m.id?'<button type="button" class="del" id="mdx">Xoá mục</button>':''}<span class="msg" id="mms" aria-live="polite"></span></div>`;
+ if(m.id)at.replaceWith(w);else at.append(w);photos($('mph'),ph,()=>o.num);w.oninput=()=>{dirty=true};w.scrollIntoView({block:'start'});
+ $('mcx').onclick=()=>{mlist(o)};
+ $('msv').onclick=async()=>{const t=$('mti').value.trim(),v=$('mvi').value.trim();if(!t){setMsg($('mms'),'Chưa có tên.','e');$('mti').focus();return}if(v&&!/^https:\/\/((www|m)\.)?(youtube\.com|youtu\.be)\//.test(v)){setMsg($('mms'),'Link video phải là link YouTube.','e');return}if($('mph').dataset.busy){setMsg($('mms'),'Ảnh đang tải, chờ chút.','e');return}
+  const x={...m,data:clean({...d,type:$('mty').value,date:$('mda').value,title:t,place:$('mpl').value.trim(),story:$('mst').value.trim(),video:v,photos:ph})};$('msv').disabled=true;setMsg($('mms'),'Đang lưu…');try{x.id=await api.save(x);items=items.filter(i=>i.id!==x.id).concat(x);mlist(o)}catch(er){$('msv').disabled=false;setMsg($('mms'),say(er),'e')}};
+ if(m.id)twice($('mdx'),async()=>{try{await api.del(m.id);items=items.filter(i=>i.id!==m.id);mlist(o)}catch(er){setMsg($('mms'),say(er),'e')}})}
+function home(t){cur=null;dirty=false;$('app').classList.remove('ed');list();const C=courses();$('main').innerHTML=`<h2 style="font-size:32px">Chọn một sân để sửa</h2><p style="margin-top:12px">Đang có ${C.length} sân và ${items.length-C.length} khoảnh khắc. Bấm “Thêm sân mới” để thêm sân số ${(C[0]?.num||0)+1}.</p>${t?`<p class="msg o" style="margin-top:16px">${E(t)}</p>`:''}`}
+// rời đi khi chưa lưu: hỏi ngay trong trang
+function leave(go){if(!dirty){go();return}document.querySelector('#lv')?.remove();const w=document.createElement('div');w.id='lv';w.className='mo';w.setAttribute('role','alert');w.innerHTML='<p><b>Sân này chưa lưu.</b> Rời đi là mất phần vừa sửa.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="pri">Ở lại để lưu</button><button type="button" class="del">Bỏ phần vừa sửa</button></div>';const[a,b]=w.querySelectorAll('button');a.onclick=()=>w.remove();b.onclick=()=>{dirty=false;w.remove();go()};$('main').prepend(w);scrollTo(0,0);a.focus()}
+addEventListener('beforeunload',e=>{if(dirty&&!DEMO)e.preventDefault()});
+$('q').oninput=list;$('ls').onclick=e=>{const b=e.target.closest('[data-id]');if(b)leave(()=>{edit(items.find(o=>o.id===b.dataset.id));list();scrollTo(0,0)})};
+$('add').onclick=()=>leave(()=>{edit({kind:'course',num:(courses()[0]?.num||0)+1,published:true,data:{date:new Date().toLocaleDateString('sv')}});list();scrollTo(0,0);$('name').focus()});
+$('bed').onclick=()=>leave(eds);
+async function eds(t){cur=null;list();$('app').classList.add('ed');$('main').innerHTML='<h2 style="font-size:32px">Người được sửa</h2><p class="hint" style="margin:8px 0 18px">Quản trị Golf Passport luôn sửa được. Thêm người khác bằng mã VNC, email hoặc số điện thoại của tài khoản đã có.</p><form id="ef" class="two"><label for="ec">Mã VNC, email hoặc số điện thoại<input id="ec" autocomplete="off"></label><button class="pri" style="align-self:end">Cho phép sửa</button></form><p class="msg" id="em" aria-live="polite" style="margin:12px 0"></p><div id="el" style="display:grid;gap:10px"></div>';if(typeof t==='string')setMsg($('em'),t,'o');
+ $('ef').onsubmit=async e=>{e.preventDefault();try{const r=await api.rpc('vuphuong_editor_grant',{p_contact:$('ec').value});r.ok?eds(`${r.name||'Người này'} đã sửa được trang.`):setMsg($('em'),'Không thấy tài khoản này. Người đó cần đăng nhập Golf Passport một lần trước.','e')}catch(er){setMsg($('em'),say(er),'e')}};
+ try{for(const x of await api.rpc('vuphuong_editors_list')){const w=document.createElement('div');w.className='mo mr';w.innerHTML=`<b>${E(x.name||'Chưa có tên')}</b><button type="button" class="del">Thôi cho sửa</button>`;w.querySelector('button').onclick=async()=>{try{await api.rpc('vuphuong_editor_revoke',{p_user:x.user_id});eds()}catch(er){setMsg($('em'),say(er),'e')}};$('el').append(w)}}catch(er){setMsg($('em'),say(er),'e')}}
+const LOGIN='https://app.vncentre.net/sso?app=vuphuong&return='+encodeURIComponent(location.origin+location.pathname);
+const gate=(h,p,b)=>{$('app').hidden=true;$('gate').hidden=false;$('gate').innerHTML=`<h2>${E(h)}</h2><p>${E(p)}</p>${b||''}`};
+async function start(){if(DEMO){$('demo').hidden=false;$('web').hidden=true;$('who').textContent='Bản dùng thử';items=await api.all();$('gate').hidden=true;$('app').hidden=false;home();return}
+ if(!window.supabase){gate('Chưa mở được trang','Kiểm tra mạng rồi tải lại trang.');return}
+ sb=supabase.createClient(SBU,SBK,{auth:{storageKey:'vuphuong-auth',persistSession:true}});
+ const u=new URL(location.href),code=u.searchParams.get('code');if(code){history.replaceState(null,'',u.pathname);try{const r=await fetch(SBU+'/functions/v1/login-link',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({action:'sso_session',app:'vuphuong',code})});const j=await r.json();if(j.token_hash)await sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})}catch{}}
+ const btn=`<a class="up pri" style="text-decoration:none" href="${E(LOGIN)}">Đăng nhập bằng tài khoản VNC</a>`;
+ const{data:{session}}=await sb.auth.getSession();if(!session){gate('Xin chào','Đăng nhập bằng tài khoản VNC để thêm sân, thêm ảnh và viết câu chuyện.',btn);return}
+ $('out').hidden=false;$('out').onclick=()=>leave(async()=>{await sb.auth.signOut({scope:'local'});location.reload()});
+ try{const me=await api.rpc('vuphuong_me');$('who').textContent=me.name||'';if(!me.can_edit){gate('Tài khoản này chưa được sửa',`${me.name||'Tài khoản này'} đã đăng nhập nhưng chưa có quyền. Nhắn Long mở quyền giúp.`);return}
+  isAdmin=me.is_admin;$('bed').hidden=!isAdmin;items=await api.all();$('gate').hidden=true;$('app').hidden=false;home()}catch(e){gate('Chưa mở được trang','Kiểm tra mạng rồi tải lại trang.')}}
+start();
+}
+</script>
+
+</body></html>
